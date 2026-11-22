@@ -1,4 +1,5 @@
 import Head from 'next/head'
+import Script from 'next/script'
 import { AnimatePresence } from 'motion/react'
 import Container from './container'
 import PageTransition from './page-transition'
@@ -33,20 +34,21 @@ export default function Layout({ children, pageKey }) {
         <meta name="twitter:title" content="Rama Subba Reddy - Senior Software Engineer" />
         <meta name="twitter:description" content={site.description} />
         <meta name="twitter:image" content={`${site.url}/therama-dev-large.png`} />
-
-        {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJRSB73WJX"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-XJRSB73WJX');
-          `,
-          }}
-        />
       </Head>
+
+      {/* Google Analytics */}
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=G-XJRSB73WJX"
+        strategy="afterInteractive"
+      />
+      <Script id="ga-init" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-XJRSB73WJX');
+        `}
+      </Script>
 
       <SiteHeader />
 
