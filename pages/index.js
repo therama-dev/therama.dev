@@ -1,24 +1,65 @@
+import Image from 'next/image'
+import { motion } from 'motion/react'
 import Layout from '../components/layout'
-import { motion } from 'framer-motion'
+import { site } from '../lib/site'
+
+const stagger = {
+  animate: { transition: { staggerChildren: 0.09, delayChildren: 0.08 } },
+}
+
+const rise = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+}
 
 export default function Home() {
   return (
-    <Layout>
+    <Layout pageKey="home">
       <motion.div
-        key="home"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex flex-col items-center justify-center"
+        variants={stagger}
+        initial="initial"
+        animate="animate"
+        className="flex w-full flex-col items-center text-center"
       >
-        <div className="flex flex-col items-center justify-center">
-          <img className="w-32 h-32 mb-8 rounded-full" src="/rama.jpeg" alt="Rama" />
-          <h1 className="mx-auto text-2xl font-semibold tracking-widest text-center sm:text-3xl">
-            RAMA SUBBA REDDY
-          </h1>
-          <hr className="w-16 my-8 border-gray-300" />
-          <h2 className="text-lg tracking-widest text-center">SENIOR SOFTWARE ENGINEER</h2>
-        </div>
+        <motion.div variants={rise} className="relative mb-10">
+          {/* Accent ring + halo framing the portrait. */}
+          <span
+            aria-hidden="true"
+            className="absolute -inset-3 rounded-full bg-halo opacity-90 blur-md"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -inset-[3px] rounded-full bg-gradient-to-b from-accent/70 via-line/40 to-transparent"
+          />
+          <Image
+            src="/rama.jpeg"
+            alt="Rama"
+            width={128}
+            height={128}
+            priority
+            className="relative h-32 w-32 rounded-full object-cover shadow-lg ring-1 ring-line"
+          />
+        </motion.div>
+
+        <motion.h1
+          variants={rise}
+          className="text-balance text-[1.6rem] font-semibold uppercase leading-tight tracking-[0.2em] text-ink sm:text-[2rem] sm:tracking-[0.24em]"
+        >
+          {site.displayName}
+        </motion.h1>
+
+        <motion.div variants={rise} className="my-8 flex items-center gap-4" aria-hidden="true">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-line" />
+          <span className="h-1.5 w-1.5 rotate-45 bg-accent" />
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-line" />
+        </motion.div>
+
+        <motion.h2
+          variants={rise}
+          className="text-sm uppercase tracking-[0.32em] text-muted sm:text-base sm:tracking-[0.36em]"
+        >
+          {site.role}
+        </motion.h2>
       </motion.div>
     </Layout>
   )

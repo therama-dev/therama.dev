@@ -35,7 +35,7 @@ Follow these instructions to set up and run the project locally.
 
 Ensure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (v14 or higher recommended)
+- [Node.js](https://nodejs.org/) (v20 or higher recommended)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 
 ### Installation
@@ -77,7 +77,7 @@ therama.dev/
 ├── components/             # Reusable React components
 ├── pages/                  # Next.js pages
 ├── public/                 # Static assets
-├── styles/                 # Global and component-specific styles
+├── styles/                 # Global styles
 ├── .gitignore              # Git ignore file
 ├── package.json            # Project dependencies and scripts
 └── README.md               # Project documentation
