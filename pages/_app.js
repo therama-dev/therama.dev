@@ -1,12 +1,19 @@
-import 'tailwindcss/tailwind.css'
-import { AnimateSharedLayout } from 'framer-motion'
+import '../styles/globals.css'
+import { Inter } from 'next/font/google'
+import { ThemeProvider } from '../components/theme-provider'
 
-function MyApp({ Component, pageProps }) {
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+export default function MyApp({ Component, pageProps }) {
   return (
-    <AnimateSharedLayout>
-      <Component {...pageProps} />
-    </AnimateSharedLayout>
+    <ThemeProvider>
+      <div className={`${inter.variable} font-sans`}>
+        <Component {...pageProps} />
+      </div>
+    </ThemeProvider>
   )
 }
-
-export default MyApp
