@@ -1,88 +1,61 @@
-My personal website, built with Next.js.
-
-You can visit the deployed site [here](https://therama.dev)
 # therama.dev
 
-Welcome to the **therama.dev** project! This repository contains the source code for a web application built using [Next.js](https://nextjs.org/).
+Personal website and landing page for Rama Subba Reddy, live at [therama.dev](https://therama.dev).
 
-## Table of Contents
+## Tech Stack
 
-- [About](#about)
-- [Features](#features)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running the Development Server](#running-the-development-server)
-- [Project Structure](#project-structure)
-- [License](#license)
-
-## About
-
-This project is a modern web application designed to showcase projects, an about page, and other features. It leverages the power of Next.js for server-side rendering and static site generation.
+- **Framework:** [Next.js](https://nextjs.org/) 16 (Pages Router with static export)
+- **UI:** [React](https://react.dev/) 19, [Tailwind CSS](https://tailwindcss.com/) v4
+- **Animation:** [Motion](https://motion.dev/) (`motion/react`)
+- **Icons:** [Font Awesome](https://fontawesome.com/)
+- **Deployment:** Static export (`out/`) deployed to Vercel via GitHub Actions
 
 ## Features
 
-- **React Refresh** for fast development.
-- **Webpack** for optimized builds.
-- **TailwindCSS** for styling.
-- Modular and scalable architecture.
+- Home, About, and Projects pages with smooth route transitions
+- Light and dark theme support with `localStorage` persistence and pre-hydration bootstrap
+- External links to [portfolio.therama.dev](https://portfolio.therama.dev), [apps.therama.dev](https://apps.therama.dev), and social profiles
+- Fully static build (`output: 'export'`)
 
 ## Getting Started
 
-Follow these instructions to set up and run the project locally.
-
 ### Prerequisites
 
-Ensure you have the following installed:
+- [Node.js](https://nodejs.org/) (v22 recommended, matching CI)
+- `npm`
 
-- [Node.js](https://nodejs.org/) (v20 or higher recommended)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/ramaeondev/therama.dev.git
-   cd therama.dev
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-### Running the Development Server
-
-Start the development server:
+### Installation & Local Development
 
 ```bash
+git clone https://github.com/therama-dev/therama.dev.git
+cd therama.dev
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Scripts
+
+- `npm run dev` — Start the Next.js development server
+- `npm run build` — Build the static site into `out/`
+- `npm run preview` — Preview the exported `out/` directory locally
 
 ## Project Structure
 
-Here is an overview of the project's structure:
-
-```
+```text
 therama.dev/
-├── .next/                  # Next.js build output
-├── components/             # Reusable React components
-├── pages/                  # Next.js pages
-├── public/                 # Static assets
-├── styles/                 # Global styles
-├── .gitignore              # Git ignore file
-├── package.json            # Project dependencies and scripts
-└── README.md               # Project documentation
+├── .github/workflows/deploy.yml  # CI/CD deployment to Vercel
+├── components/                   # Layout, header, footer, theme, and transition components
+├── lib/site.js                   # Site metadata, navigation items, and social links
+├── pages/                        # Next.js Pages Router routes (_app, _document, index, about, projects)
+├── public/                       # Static assets and Open Graph images
+├── styles/globals.css            # Tailwind CSS v4 theme variables and global styles
+├── next.config.js                # Next.js static export configuration
+├── postcss.config.js             # PostCSS configuration
+└── package.json                  # Dependencies and scripts
 ```
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT
