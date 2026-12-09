@@ -1,3 +1,4 @@
+import Head from 'next/head'
 import Image from 'next/image'
 import { motion } from 'motion/react'
 import Layout from '../components/layout'
@@ -15,6 +16,9 @@ const rise = {
 export default function Home() {
   return (
     <Layout pageKey="home">
+      <Head>
+        <meta name="google-adsense-account" content="ca-pub-8619596764534622" />
+      </Head>
       <motion.div
         variants={stagger}
         initial="initial"
