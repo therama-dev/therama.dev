@@ -12,7 +12,7 @@ Personal website and landing page for Rama Subba Reddy, live at [therama.dev](ht
 
 ## Features
 
-- Home, About, and Projects pages with smooth route transitions
+- Home, About, Privacy, and Terms pages with smooth route transitions
 - Light and dark theme support with `localStorage` persistence and pre-hydration bootstrap
 - External links to [portfolio.therama.dev](https://portfolio.therama.dev), [apps.therama.dev](https://apps.therama.dev), and social profiles
 - Fully static build (`output: 'export'`)
@@ -48,7 +48,7 @@ therama.dev/
 ├── .github/workflows/deploy.yml  # CI/CD deployment to Vercel
 ├── components/                   # Layout, header, footer, theme, and transition components
 ├── lib/site.js                   # Site metadata, navigation items, and social links
-├── pages/                        # Next.js Pages Router routes (_app, _document, index, about, projects)
+├── pages/                        # Next.js Pages Router routes (_app, _document, index, about, privacy, terms)
 ├── public/                       # Static assets and Open Graph images
 ├── styles/globals.css            # Tailwind CSS v4 theme variables and global styles
 ├── next.config.js                # Next.js static export configuration

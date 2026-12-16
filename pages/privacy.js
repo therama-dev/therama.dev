@@ -5,7 +5,7 @@ const sections = [
   {
     heading: 'Who we are',
     body: [
-      `${site.url} is the personal website of ${site.name}. It presents my profile, projects and contact links.`,
+      `${site.url} is the personal website of ${site.name}. It presents my profile and contact links.`,
     ],
   },
   {
