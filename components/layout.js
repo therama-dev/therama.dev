@@ -21,12 +21,12 @@ export default function Layout({ children, pageKey }) {
         <title>{site.title}</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <meta name="description" content={site.description} />
-        <meta name="keywords" content="Rama Subba Reddy, Therama, Senior Software Engineer, portfolio, React, Next.js, TypeScript" />
+        <meta name="keywords" content="Rama Subba Reddy, Therama, Open Source Developer, portfolio, React, Next.js, TypeScript" />
         <meta name="author" content="Rama Subba Reddy" />
         <meta name="robots" content="index, follow" />
 
         {/* Open Graph Meta Tags */}
-        <meta property="og:title" content="Rama Subba Reddy - Senior Software Engineer" />
+        <meta property="og:title" content="Rama Subba Reddy - Open Source Developer" />
         <meta property="og:description" content={site.description} />
         <meta property="og:image" content="https://cdn.therama.dev/apps/images/therama-dev-large.png" />
         <meta property="og:url" content={site.url} />
@@ -36,7 +36,7 @@ export default function Layout({ children, pageKey }) {
 
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Rama Subba Reddy - Senior Software Engineer" />
+        <meta name="twitter:title" content="Rama Subba Reddy - Open Source Developer" />
         <meta name="twitter:description" content={site.description} />
         <meta name="twitter:image" content="https://cdn.therama.dev/apps/images/therama-dev-large.png" />
       </Head>
