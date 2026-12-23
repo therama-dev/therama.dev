@@ -14,7 +14,7 @@ Personal website and landing page for Rama Subba Reddy, live at [therama.dev](ht
 
 - Home, About, Privacy, and Terms pages with smooth route transitions
 - Light and dark theme support with `localStorage` persistence and pre-hydration bootstrap
-- External links to [portfolio.therama.dev](https://portfolio.therama.dev), [apps.therama.dev](https://apps.therama.dev), and social profiles
+- External links to [apps.therama.dev](https://apps.therama.dev), and social profiles
 - Fully static build (`output: 'export'`)
 
 ## Getting Started
