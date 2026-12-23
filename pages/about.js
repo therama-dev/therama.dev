@@ -6,6 +6,24 @@ const paragraphs = [
   'In addition to coding and learning new tech, I enjoy exploring the outdoors, traveling, and spending time with my family and friends. I also love to play video games, watch movies, and TV shows, Cricket, Tennis and listen to music. Some of my favorite hobbies include cooking, photography, hanging with my dog.',
 ]
 
+const lists = [
+  {
+    heading: 'What I do',
+    items: [
+      'Architect and ship performant JavaScript applications with clean, reusable component patterns.',
+      'Mentor teams on Angular, modern React tooling, TailwindCSS flows and frontend performance debugging.',
+      'Tinker with UI motion and accessibility to make every interaction feel intentional.',
+    ],
+  },
+  {
+    heading: 'Currently',
+    items: [
+      'Polishing therama.dev and experimenting with new layouts.',
+      'Exploring how to blend storytelling with technical portfolios.',
+    ],
+  },
+]
+
 export default function About() {
   return (
     <Layout pageKey="about">
@@ -48,6 +66,17 @@ export default function About() {
         >
           {paragraphs[1]}
         </motion.p>
+
+        {lists.map((list) => (
+          <section key={list.heading} className="mt-8">
+            <h2 className="text-[16px] font-semibold text-ink sm:text-[17px]">{list.heading}</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-[14px] leading-[1.85] text-muted sm:text-[15px]">
+              {list.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </motion.div>
     </Layout>
   )

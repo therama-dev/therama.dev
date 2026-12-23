@@ -64,6 +64,15 @@ export default function Home() {
         >
           {site.role}
         </motion.h2>
+
+        <motion.p variants={rise} className="mt-8 max-w-xl text-pretty text-[14px] leading-[1.85] text-muted sm:text-[15px]">
+          I build high-impact web applications and share ideas through side projects on therama.dev, including{' '}
+          <a href="https://reelcast.therama.dev" className="text-ink underline underline-offset-4">
+            Reelcast
+          </a>
+          , which tracks what is showing in Indian theatres and arriving on streaming. My work centres on Angular, React,
+          TailwindCSS and frontend performance.
+        </motion.p>
       </motion.div>
     </Layout>
   )
